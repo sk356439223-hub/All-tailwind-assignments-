@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ramadan Grocery List</title>
+
+<!-- Bootstrap 5 CDN -->
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+
+<body class="bg-light">
+
+<div class="container mt-5">
+    <h2 class="text-center mb-4">🕌 Ramadan Grocery List</h2>
+
+    <!-- Input Group -->
+    <div class="input-group mb-3">
+        <input type="text" id="itemInput" class="form-control" placeholder="Enter grocery item">
+        <button class="btn btn-success" id="addBtn">Add Item</button>
+    </div>
+
+    <!-- Empty List Group -->
+    <ul id="list" class="list-group"></ul>
+</div>
+
+<script>
+    let items = []; // Store items
+
+    const input = document.getElementById("itemInput");
+    const button = document.getElementById("addBtn");
+    const list = document.getElementById("list");
+
+    button.addEventListener("click", function () {
+
+        const value = input.value.trim();
+
+        if (value !== "") {
+
+            items.push(value);
+
+            // 🔥 Create <li> dynamically
+            const li = document.createElement("li");
+            li.className = "list-group-item";
+            li.textContent = value;
+
+            list.appendChild(li);
+
+            input.value = ""; // Clear input
+        }
+    });
+</script>
+
+</body>
+</html>

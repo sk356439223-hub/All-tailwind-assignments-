@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mood Lighting</title>
+
+<script src="https://cdn.tailwindcss.com"></script>
+
+</head>
+<body class="h-screen flex items-center justify-center transition-colors duration-500 bg-white">
+
+<div class="text-center">
+    <h1 class="text-3xl font-bold mb-6">Mood Lighting</h1>
+    <button id="moodBtn"
+        class="bg-black text-white px-6 py-3 rounded-lg shadow-lg active:scale-95 transition">
+        Change Mood
+    </button>
+</div>
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+
+    // 🔒 Protected Scope
+    (function () {
+        const colors = ["#ADD8E6", "#90EE90", "#F08080"];
+        let index = 0;
+
+        const button = document.getElementById("moodBtn");
+
+        button.addEventListener("click", function () {
+            index = (index + 1) % colors.length;
+            document.body.style.backgroundColor = colors[index];
+        });
+
+    })();
+
+});
+</script>
+
+</body>
+</html>
